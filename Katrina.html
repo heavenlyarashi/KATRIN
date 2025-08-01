@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Happy Girlfriend Day Katrina!</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Open+Sans&display=swap" rel="stylesheet" />
+  <style>
+    /* Colors inspired by Mocha Mousse and complementary warm purples */
+    :root {
+      --color-bg-start: #b6947d; /* light mocha */
+      --color-bg-end: #553c3f;   /* deep mauve-brown */
+      --color-primary: #804853;  /* rich mauve */
+      --color-secondary: #b4859b; /* soft rose */
+      --color-tertiary: #e9d8d8; /* light neutral */
+      --color-text-primary: #3a1d20;
+      --color-text-secondary: #6b4c57;
+      --color-overlay-bg: rgba(58, 29, 32, 0.75);
+      --color-button-bg: #b4859b;
+      --color-button-hover-bg: #804853;
+      --color-popup-bg: #f8f5f5;
+      --font-heading: 'Merriweather', serif;
+      --font-body: 'Open Sans', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-body);
+      background: linear-gradient(135deg, var(--color-bg-start), var(--color-bg-end));
+      color: var(--color-text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      text-align: center;
+      user-select: none;
+      position: relative;
+      overflow-x: hidden; /* avoid horizontal scroll from floating quotes */
+    }
+
+    main {
+      background: var(--color-popup-bg);
+      border-radius: 30px;
+      box-shadow: 0 10px 40px rgba(56, 29, 33, 0.4);
+      max-width: 420px;
+      width: 100%;
+      padding: 3rem 2.5rem 4rem;
+      transition: opacity 0.6s cubic-bezier(0.7, 0, 0.3, 1);
+      user-select: text;
+      position: relative;
+      z-index: 10; /* above floating quotes */
+    }
+
+    .dissolve {
+      opacity: 0 !important;
+      pointer-events: none;
+    }
+
+    h1 {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 2.6rem;
+      margin-bottom: 0.5em;
+      color: var(--color-primary);
+      line-height: 1.15;
+      letter-spacing: 0.05em;
+      user-select: text;
+    }
+
+    .subtitle {
+      font-weight: 600;
+      font-size: 1.25rem;
+      color: var(--color-secondary);
+      margin-bottom: 2.8em;
+      user-select: text;
+      line-height: 1.4;
+    }
+
+    .subtitle b {
+      font-weight: 700;
+      color: var(--color-primary);
+    }
+
+    .heart-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.3em;
+      transition: transform 0.15s ease-in-out;
+      user-select: none;
+      outline-offset: 3px;
+      position: relative;
+      z-index: 11;
+    }
+
+    .heart-btn:focus-visible {
+      outline: 3px solid var(--color-secondary);
+      border-radius: 50%;
+    }
+
+    .heart-btn:active {
+      transform: scale(0.95);
+    }
+
+    .heart-shape {
+      width: 70px;
+      height: 64px;
+      filter: drop-shadow(0 3px 5px rgba(128,72,83,0.3));
+      transition: filter 0.25s ease, transform 0.25s ease;
+    }
+
+    .heart-btn:hover .heart-shape,
+    .heart-btn:focus-visible .heart-shape {
+      filter: drop-shadow(0 6px 12px rgba(128,72,83,0.7));
+      transform: scale(1.1);
+    }
+
+    .heart-shape svg {
+      fill: var(--color-primary);
+      transition: fill 0.3s ease;
+      user-select: none;
+    }
+
+    .heart-btn:hover .heart-shape svg,
+    .heart-btn:focus-visible .heart-shape svg {
+      fill: var(--color-button-hover-bg);
+    }
+
+    .heart-btn span {
+      color: var(--color-primary);
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: 0.1em;
+      user-select: text;
+    }
+
+    /* Pop-up heartfelt message */
+    .popup-bg {
+      position: fixed;
+      inset: 0;
+      background: var(--color-overlay-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.6s cubic-bezier(0.6, 0, 0.4, 1);
+      padding: 1rem;
+      text-align: center;
+      user-select: none;
+      z-index: 1000;
+    }
+
+    .popup-bg.visible {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .popup {
+      background: var(--color-popup-bg);
+      border-radius: 28px;
+      max-width: 480px;
+      width: 100%;
+      padding: 2.8rem 3rem 3.5rem;
+      box-shadow: 0 15px 50px rgba(136, 77, 95, 0.3);
+      font-size: 1.18rem;
+      line-height: 1.68;
+      color: var(--color-text-secondary);
+      font-family: var(--font-body);
+      user-select: text;
+      word-wrap: break-word;
+      hyphens: auto;
+      position: relative;
+      text-align: center;
+
+      max-height: 90vh;  /* to prevent cutoff */
+      overflow-y: auto;  /* scroll if needed */
+      scroll-behavior: smooth;
+    }
+
+    @keyframes popswirl {
+      0% {
+        transform: scale(0.65) rotate(-14deg);
+        opacity: 0;
+      }
+      60% {
+        transform: scale(1.05) rotate(1deg);
+      }
+      100% {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+      }
+    }
+
+    .popup-bg.visible .popup {
+      animation: popswirl 0.6s cubic-bezier(0.56, -0.01, 0.33, 1.24);
+    }
+
+    .popup h2 {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 2rem;
+      color: var(--color-primary);
+      margin-bottom: 1.8rem;
+      line-height: 1.2;
+      user-select: text;
+    }
+
+    .popup p {
+      white-space: pre-line;
+      margin-bottom: 3rem;
+      font-weight: 500;
+      color: var(--color-text-secondary);
+      user-select: text;
+      text-align: center;
+    }
+
+    .popup p span.italic {
+      font-style: italic;
+      font-weight: 400;
+      margin: 1.5rem 0;
+      display: block;
+      color: var(--color-secondary);
+    }
+
+    .popup p span.bold {
+      font-weight: 700;
+      color: var(--color-primary);
+    }
+
+    .popup button {
+      background: var(--color-button-bg);
+      border: none;
+      color: white;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 1.15rem;
+      padding: 0.85em 2.5em;
+      border-radius: 24px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(180,133,155,0.45);
+      transition: background-color 0.3s ease, box-shadow 0.3s ease;
+      user-select: none;
+      outline-offset: 3px;
+      margin: 0 auto;
+      display: block;
+      min-width: 140px;
+    }
+
+    .popup button:hover,
+    .popup button:focus-visible {
+      background-color: var(--color-button-hover-bg);
+      box-shadow: 0 12px 32px rgba(128,72,83,0.7);
+      outline: none;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      main {
+        padding: 2.2rem 1.8rem 3rem;
+        max-width: 90vw;
+      }
+
+      h1 {
+        font-size: 2rem;
+      }
+
+      .subtitle {
+        font-size: 1.1rem;
+        margin-bottom: 2.2em;
+      }
+
+      .heart-shape {
+        width: 58px;
+        height: 52px;
+      }
+
+      .heart-btn span {
+        font-size: 1rem;
+      }
+
+      .popup {
+        padding: 1.2rem 0.8rem 1.5rem 0.8rem;
+        font-size: 0.97rem;
+        max-height: 88vh;
+      }
+
+      .popup h2 {
+        font-size: 1.6rem;
+        margin-bottom: 1.3rem;
+      }
+
+      .popup p {
+        margin-bottom: 2rem;
+      }
+
+      .popup button {
+        font-size: 1rem;
+        padding: 0.75em 2rem;
+        min-width: 120px;
+      }
+    }
+
+    /* Floating romantic quotes background */
+    .floating-quotes-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none; /* Clicks fall through */
+      overflow: visible;
+      z-index: 1; /* Behind main content */
+      font-family: var(--font-heading);
+      font-weight: 500;
+      color: rgba(128, 72, 83, 0.15); /* very faint rich mauve */
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem;
+      text-align: center;
+      user-select: none;
+    }
+
+    .floating-quote {
+      position: relative;
+      font-size: 1.2rem;
+      max-width: 180px;
+      user-select: none;
+      animation: floatfade 10s ease-in-out infinite;
+      animation-delay: calc(var(--i) * 2s);
+      opacity: 0;
+    }
+
+    @keyframes floatfade {
+      0% {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      10% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      50% {
+        opacity: 1;
+        transform: translateY(-10px);
+      }
+      90% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Floating romantic quotes background -->
+  <div aria-hidden="true" class="floating-quotes-container">
+    <span class="floating-quote" style="--i:0;">"You're my summer forever." – Conrad</span>
+    <span class="floating-quote" style="--i:1;">"Every moment with you is magic." – Belly</span>
+    <span class="floating-quote" style="--i:2;">"You are my endless season." – Conrad</span>
+    <span class="floating-quote" style="--i:3;">"Summer shines with your smile." – Belly</span>
+    <span class="floating-quote" style="--i:4;">"Together, we're infinite." – Conrad</span>
+    <span class="floating-quote" style="--i:5;">"You warm my heart like summer sun." – Belly</span>
+  </div>
+
+  <main id="main-content" role="main" aria-label="National Girlfriend Day Message">
+    <h1>Happy National Girlfriend Day to my dearest, Katrina.</h1>
+    <div class="subtitle">
+      It is August 1st, truly a special day for <b>us</b><br />
+      so I made something for you :]
+    </div>
+    <button class="heart-btn" id="dissolveBtn" aria-label="Show heartfelt message" type="button">
+      <span class="heart-shape" aria-hidden="true">
+        <svg height="54" viewBox="0 -24 56 64" width="56" aria-hidden="true" focusable="false" >
+          <path d="M27.7,13.1c-2.3-4.6-7.4-10.2-16.4-10.2C3.4,2.9-1.5,8.3,1.2,17.1c1.8,5.7,7.7,13.6,24,25.1 
+            c16.3-11.5,22.2-19.4,24-25.1C57.5,8.3,52.6,2.9,44.7,2.9C35.1,2.9,30,8.5,27.7,13.1z"/>
+        </svg>
+      </span>
+      <span>Click Me!</span>
+    </button>
+  </main>
+
+  <div class="popup-bg" id="popupBG" tabindex="-1" aria-modal="true" role="dialog" aria-labelledby="popupTitle" aria-describedby="heartfeltText" aria-hidden="true">
+    <div class="popup" role="document">
+      <h2 id="popupTitle">To my dearest Katrina</h2>
+      <p id="heartfeltText">
+Katrina, my dearest girl.<br><br>
+
+You are the most precious person in my life.<br>
+The reason why i wake up every morning with a smile on my face<br>
+thinking about what type of day what we're gonna be having,<br>
+every day is a new experience with you but i still know you in every situation.<br>
+You are the source of my happiness currently and i hope it stays that way forever until we die.<br>
+You're always here for me and support me, comfort me and inspire me to be better.<br>
+You really have no idea how much you mean to me Katrina, you're my soulmate, my perfect match.<br>
+I really cannot imagine a day without you anymore and it would sadden and pain me a lot.<br>
+I long for you every second even when i'm busy i hurry to be able to talk to you quickly.<br>
+You really aren't "only" my girlfriend but also my bestfriend, favourite person and MY person.<br>
+We both sometimes act like bitches but i love that we never give up on eachother and trust in the other.<br>
+I want to be that person who always gets you and understands what you're feeling like if it's the only person who TRULY understands you.<br>
+I want to be there for you through your lowest and through your happiest moments.<br><br>
+
+<span class="italic">No matter what happens, we'll still be infinite.</span><br><br>
+
+<span class="bold">Happy National Girlfriend Day, Katrina.</span><br><br>
+
+Your Aykut &lt;3
+      </p>
+      <button type="button" onclick="closePopup()" aria-label="Close heartfelt message">Close</button>
+    </div>
+  </div>
+
+  <script>
+    const dissolveBtn = document.getElementById('dissolveBtn');
+    const mainContent = document.getElementById('main-content');
+    const popupBG = document.getElementById('popupBG');
+
+    function openPopup() {
+      mainContent.classList.add('dissolve');
+      setTimeout(() => {
+        popupBG.classList.add('visible');
+        popupBG.setAttribute('aria-hidden', 'false');
+        popupBG.focus();
+      }, 600);
+    }
+
+    function closePopup() {
+      popupBG.classList.remove('visible');
+      popupBG.setAttribute('aria-hidden', 'true');
+      mainContent.classList.remove('dissolve');
+      dissolveBtn.focus();
+    }
+
+    dissolveBtn.addEventListener('click', openPopup);
+
+    // Close popup with Escape key
+    document.addEventListener('keydown', (e) => {
+      if (popupBG.classList.contains('visible') && e.key === 'Escape') {
+        closePopup();
+      }
+    });
+
+    // Focus trap inside the popup while open (for accessibility)
+    popupBG.addEventListener('keydown', (e) => {
+      if (e.key === 'Tab') {
+        const focusableElements = popupBG.querySelectorAll(
+          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+        );
+        const firstElement = focusableElements[0];
+        const lastElement = focusableElements[focusableElements.length - 1];
+        if (!e.shiftKey && document.activeElement === lastElement) {
+          e.preventDefault();
+          firstElement.focus();
+        } else if (e.shiftKey && document.activeElement === firstElement) {
+          e.preventDefault();
+          lastElement.focus();
+        }
+      }
+    });
+  </script>
+</body>
+</html>
